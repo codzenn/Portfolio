@@ -2,15 +2,14 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/react";
-import { Footer } from "@/components/footer";
-import { Navbar } from "@/components/navbar";
+import { NotebookNav } from "@/components/notebook-nav";
 import { siteConfig } from "@/lib/data";
-import "./globals.css";
+import "./notebook.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || siteConfig.website;
 const defaultTitle = `${siteConfig.name} | ${siteConfig.role}`;
 const portfolioKeywords = [
-  "Full-Stack Developer",
+  siteConfig.role, "Python", "FastAPI", "RAG", "LangGraph",
   "Backend Engineer",
   "Next.js",
   "React.js",
@@ -22,15 +21,15 @@ const portfolioKeywords = [
   "Developer Portfolio",
 ];
 
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
-  weight: "100 900",
+const heading = localFont({
+  src: "./fonts/Kalam-Bold.ttf",
+  variable: "--heading",
+  weight: "700",
 });
-const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
-  variable: "--font-geist-mono",
-  weight: "100 900",
+const hand = localFont({
+  src: "./fonts/PatrickHand.ttf",
+  variable: "--hand",
+  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -42,7 +41,7 @@ export const metadata: Metadata = {
   icons: {
     icon: "/icon.svg",
     shortcut: "/icon.svg",
-    apple: "/apple-icon.svg",
+    apple: "/apple-touch-icon.png",
   },
   description: siteConfig.description,
   keywords: portfolioKeywords,
@@ -79,9 +78,12 @@ const personSchema = {
   jobTitle: siteConfig.role,
   email: siteConfig.email,
   url: siteUrl,
-  addressCountry: siteConfig.location,
+  address: { "@type": "PostalAddress", addressCountry: "IN" },
+  telephone: siteConfig.phone,
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Maharshi Dayanand University" },
   sameAs: [siteConfig.githubProfile, siteConfig.linkedinProfile],
   knowsAbout: [
+    "Python", "FastAPI", "RAG", "LangGraph", "pgvector",
     "React.js",
     "Next.js",
     "TypeScript",
@@ -102,18 +104,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} bg-[#11110f] antialiased`}>
-        <a
-          href="#content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-[#d9ff4a] focus:px-4 focus:py-2 focus:text-[#171813]"
-        >
-          Skip to content
-        </a>
-        <div className="relative min-h-screen overflow-x-hidden">
-          <Navbar />
-          <div id="content">{children}</div>
-          <Footer />
-        </div>
+      <body className={`${heading.variable} ${hand.variable}`}>
+        <a href="#content" className="skip">Skip to content</a>
+        <NotebookNav />
+        {children}
+        <footer><span>© {new Date().getFullYear()} Peeyush Kumar</span><a href="#top">Back to the cover ↑</a></footer>
         <Script
           id="person-schema"
           type="application/ld+json"

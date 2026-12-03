@@ -80,12 +80,14 @@ export type ExperienceItem = {
 
 export const siteConfig = {
     name: 'Peeyush Kumar',
-    role: 'Full-Stack Developer',
+    role: 'Full Stack & AI Engineer',
+    website: 'https://peeyushkumar.pro/',
+    phone: '+91 8882110059',
     headline:
-        'Full-Stack Developer with 3+ years of experience building responsive web applications, scalable backend services, and secure database-driven systems for production environments.',
+        'Full Stack & AI Engineer with 3+ years building enterprise platforms and AI-powered applications.',
     description:
-        'Portfolio of Peeyush Kumar, a Full-Stack Developer with 3+ years of experience across Next.js, React.js, TypeScript, Node.js, Spring Boot, PostgreSQL, cloud infrastructure, and AI-powered product workflows.',
-    availability: 'Open to Full-Stack Developer / Backend Engineer roles',
+        'Peeyush Kumar builds enterprise applications, retrieval systems, and visual AI workflows with Java, Spring Boot, Python, FastAPI, Next.js, and PostgreSQL. Explore CourseLens, Agent Builder, and AutoDev.',
+    availability: 'Open to full-stack and AI engineering roles',
     email: 'peeyush.buisness45@gmail.com',
     location: 'India',
     githubProfile: 'https://github.com/codzenn',
@@ -239,19 +241,52 @@ export const featuredProject = {
 
 export const autoDevProject: SupportingProject = {
     title: 'AutoDev',
-    subtitle: 'Repository Intelligence Platform',
+    subtitle: 'Repository-Scoped Developer Platform',
     description:
         'A repository-scoped RAG workspace that lets developers ask grounded technical questions about their own GitHub codebases and review streamed answers with file-level citations.',
     githubUrl: 'https://github.com/codzenn/AutoDev',
     liveDemoUrl: 'https://frontend-production-2604.up.railway.app',
-    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Spring Boot 4', 'Java 21', 'PostgreSQL', 'pgvector', 'Spring AI'],
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Spring Boot 4', 'Java 21', 'PostgreSQL', 'pgvector', 'OpenAI', 'Spring AI', 'Docker'],
     workflow: ['GitHub OAuth', 'Repository sync', 'Async indexing', 'Vector retrieval', 'Cited answers'],
     highlights: [
-        'Repository ownership checks and a repo-scoped vector filter isolate every user query.',
-        'Source files are chunked, embedded, and indexed asynchronously without blocking the request that starts indexing.',
+        'GitHub OAuth2, HTTP-only sessions, encrypted token storage, and ownership checks keep queries scoped to the selected repository.',
+        'A background worker filters paths, chunks source files, and indexes OpenAI embeddings for HNSW cosine search. Production testing covered 24 files and 40 chunks, including indexing progress and failure states.',
         'Spring MVC streams OpenAI responses over SSE while persistent chat sessions retain citation metadata.',
     ],
 };
+
+export const portfolioProjects = [
+    {
+        title: 'CourseLens', subtitle: 'Course-Aware RAG Platform',
+        description: 'Ask a question about a course and jump to the lesson and timestamp that support the answer. CourseLens searches uploaded SRT and VTT transcripts rather than relying on the model to remember the material.',
+        githubUrl: 'https://github.com/codzenn/CourseLens', liveDemoUrl: 'https://courselens.tech/',
+        image: '/course-landing.webp', alt: 'CourseLens landing page showing a sample answer with a lesson citation at 12:08',
+        stack: ['Python', 'FastAPI', 'Next.js 16', 'React 19', 'PostgreSQL', 'pgvector', 'Qwen3 Embeddings', 'OpenAI'],
+        workflow: ['Import captions', 'Index timestamped passages', 'Retrieve and rerank', 'Verify citations'],
+        highlights: [
+            'Dense and full-text search combine through reciprocal rank fusion (RRF). Query correction and a cross-encoder reranker help find the relevant passage.',
+            'Structured OpenAI responses cite verified lessons and timestamps. The system abstains when the evidence does not support an answer.',
+            'Durable ingestion workers run alongside OIDC owner-scoped access and PostgreSQL rate limiting. Docker Compose, Alembic migrations, GitHub Actions, and automated tests support delivery.',
+        ],
+    },
+    {
+        title: 'Agent Builder', subtitle: 'Visual AI Workflow Platform',
+        description: 'Connect tools on a canvas, save the workflow, and try it in a test conversation. A streamed response shows how the agent handles a request.',
+        githubUrl: 'https://github.com/codzenn/agent-builder', liveDemoUrl: 'https://agent-builder-codzenn.vercel.app/',
+        image: '/agent-landing.webp', alt: 'Agent Builder landing page showing a three-step travel planner alongside its test chat',
+        stack: ['Next.js 16', 'React 19', 'TypeScript', 'Zustand', 'TanStack Query', '@xyflow/react', 'LangGraph', 'OpenAI', 'PostgreSQL'],
+        workflow: ['Design a graph', 'Configure tools', 'Validate and save', 'Test in chat'],
+        highlights: [
+            'React Flow and Zustand power the node editor. LangGraph orchestrates bounded runs with OpenAI tool calling, SSE, and conversation memory.',
+            'Workflows can call GitHub, Tavily, weather, webpage, calculator, and custom HTTP tools.',
+            'Better Auth handles GitHub OAuth. Protected routes, graph validation, and execution limits guard runs; Drizzle ORM stores user-owned workflows in PostgreSQL.',
+        ],
+    },
+    {...autoDevProject, image: '/autodev-landing.webp', alt: 'AutoDev landing page introducing repository chat, GitHub sync, and intelligent retrieval'},
+    {...featuredProject, image: '/project-preview.png', alt: 'SnapOrbitAI media workspace preview', description: featuredProject.tagline,
+        workflow: featuredProject.architectureFlow,
+        highlights: [...featuredProject.features, ...featuredProject.engineeringHighlights].map(item => `${item.title}: ${item.description}`)},
+];
 
 export const blogPosts: BlogPost[] = [
     {
@@ -275,17 +310,19 @@ export const blogPosts: BlogPost[] = [
 ];
 
 export const skillCategories: SkillCategory[] = [
+    { title: 'Languages', items: ['Java', 'Python', 'JavaScript', 'TypeScript', 'SQL', 'PL/SQL'] },
     {
         title: 'Frontend',
         items: ['React.js', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Framer Motion'],
     },
     {
         title: 'Backend',
-        items: ['Node.js', 'REST APIs', 'Java', 'Spring Boot', 'PostgreSQL', 'Oracle SQL/PLSQL'],
+        items: ['FastAPI', 'Spring Boot', 'Node.js', 'REST APIs', 'SSE'],
     },
     {
         title: 'AI & LLM Integration',
         items: [
+            'RAG', 'LangGraph', 'LangChain', 'OpenAI', 'Qwen3 Embeddings', 'pgvector', 'Hybrid search', 'Reranking', 'Tool calling',
             'Spring AI',
             'AWS Bedrock',
             'Gemini AI',
@@ -295,34 +332,22 @@ export const skillCategories: SkillCategory[] = [
         ],
     },
     {
-        title: 'Payments/Infra',
-        items: ['AWS', 'Docker', 'OAuth2', 'JWT', 'SAML SSO', 'Razorpay'],
+        title: 'Databases & security',
+        items: ['PostgreSQL', 'Oracle', 'SQLAlchemy', 'Drizzle ORM', 'OIDC', 'OAuth2', 'JWT', 'SAML SSO', 'RBAC', 'Better Auth'],
     },
+    { title: 'Cloud & quality', items: ['Docker', 'Docker Compose', 'GitHub Actions', 'Git', 'Pytest', 'Vitest', 'Playwright', 'Ruff', 'AWS', 'Razorpay'] },
 ];
 
 export const experienceItems: ExperienceItem[] = [
     {
-        role: 'Java Web Developer',
-        company: 'Aspire Software · Full-time · Remote',
-        duration: 'Oct 2023 - May 2026',
+        role: 'Java Developer',
+        company: 'ASPIREGDC INDIA PRIVATE LIMITED',
+        duration: 'Feb 2023 - May 2026',
         achievements: [
-            'Built full-stack capabilities for a multi-tenant enterprise vehicle logistics platform used by automotive OEMs for vehicle tracking, holds, rates, invoices, EDI workflows, and reporting.',
-            'Built and maintained backend services using Java, Spring Boot, Hibernate, REST APIs, reusable business logic, validation, and centralized error handling.',
-            'Developed full-stack application screens and workflows using React.js, JavaScript, and Java services integrated with Oracle-backed business processes.',
-            'Worked on secure application flows using OAuth2, JWT, SAML SSO, RBAC, report-level authorization, and secure API integration patterns.',
-            'Supported end-to-end delivery through requirement analysis, Oracle SQL/PLSQL query work, debugging, UAT fixes, code reviews, log analysis, and production support.',
-        ],
-    },
-    {
-        role: 'Java Web Developer',
-        company: 'ICL, Inc. · Full-time · Gurgaon, Haryana, India · Remote',
-        duration: 'Feb 2023 - Sep 2023',
-        achievements: [
-            'Worked as a Java Web Developer on an enterprise vehicle logistics platform for plant, rail, truck, and dealer workflows.',
-            'Developed and maintained Java-based web modules, UI screens, and backend service integrations.',
-            'Supported business workflows related to vehicle tracking, holds, rates, invoices, reports, and dashboards.',
-            'Wrote Oracle SQL queries and assisted in debugging application issues across Java and database layers.',
-            'Collaborated with senior developers, QA, and business teams for requirement understanding, defect fixes, and UAT support.',
+            'Built and supported Spring Boot REST services and React interfaces for a multi-tenant automotive OEM platform covering vehicle tracking, rates, invoices, dashboards, EDI, and reporting.',
+            'Optimized Oracle SQL/PLSQL, views, and data-access logic for high-volume EDI, vehicle lifecycle tracking, invoice audits, rate calculations, and analytics.',
+            'Implemented OAuth2, JWT, SAML SSO, role-based access, CSRF state/nonce validation, and centralized exception handling.',
+            'Built a Java 17 chatbot and MCP server using Spring AI, AWS Bedrock, guarded Oracle tools, and REST integrations. This reduced manual support effort by 30%+.',
         ],
     },
 ];
